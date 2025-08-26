@@ -52,7 +52,9 @@ app.post("/create_payment_intent", async (req, res) => {
   res.json(intent);
 });
 
-
+app.get("/", (req, res) => {
+  res.send("Hello World!");
+});
 
 app.post("/capture_payment_intent", async (req, res) => {
   const intent = await stripe.paymentIntents.capture(req.body.payment_intent_id);
