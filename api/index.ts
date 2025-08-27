@@ -33,7 +33,7 @@ const createLocation = async () => {
 // Be sure to authenticate the endpoint for creating connection tokens.
 app.post("/connection_token", async (req, res) => {
   let connectionToken = await stripe.terminal.connectionTokens.create();
-  res.json({ secret: connectionToken.secret, location: "tml_GKvQQgmXTqhrf1" });
+  res.json({ secret: connectionToken.secret });
 })
 
 app.post("/create_payment_intent", async (req, res) => {
